@@ -9,7 +9,7 @@ public class Main {
     static int totalLoans = 0;
     static double totalFines = 0;
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         System.out.println("LIBRARY SYSTEM");
         connectToDatabase();
         addBook();
@@ -62,37 +62,38 @@ public class Main {
             System.out.println("ERROR: " + e.getMessage());
         }
     }
+
     // BOOKS
-    public static void addBook(){
+    public static void addBook() {
         System.out.println("Book Added!");
         totalBooks++;
         saveToDatabase("INSERT INTO books ...");
     }
 
-    public static void removeBook(){
+    public static void removeBook() {
         System.out.println("Book Removed!");
         totalBooks--;
         saveToDatabase("DELETE FROM books ...");
     }
 
-    public static void showBookDetails(){
+    public static void showBookDetails() {
         System.out.println("Show Book Details!");
     }
 
-    public static void isBookAvailable(){
+    public static void isBookAvailable() {
         System.out.println("Is Book Available!");
     }
 
-    public static void searchBook(String title, String author){
-        System.out.println("Searched By"+ title + "Author: "+ author);
+    public static void searchBook(String title, String author) {
+        System.out.println("Searched By" + title + "Author: " + author);
     }
 
-    public static void updateBook(){
+    public static void updateBook() {
         System.out.println("Book Updated!");
         saveToDatabase("UPDATE books ...");
     }
 
-    public static void printBookLabel(){
+    public static void printBookLabel() {
         System.out.println("=====================");
         System.out.println("  UWU LIBRARY BOOK   ");
         System.out.println("=====================");
@@ -100,49 +101,54 @@ public class Main {
 
     // MEMBERS
 
-    public static void getMembers(){
+    public static void getMembers() {
         System.out.println("Executing get memebers!");
     }
 
-    public static void registerTeacher(){
+    public static void registerTeacher() {
         System.out.println("Register Teacher");
         saveToDatabase("INSERT INTO members (type) VALUES ('TEACHER')");
         sendWelcomeEmail("teacher@uwu.ac.lk");
     }
-    public static void registerStudent(){
+
+    public static void registerStudent() {
         System.out.println("Register Student");
         saveToDatabase("INSERT INTO members (type) VALUES ('STUDENT')");
         sendWelcomeEmail("student@std.uwu.ac.lk");
     }
-    public static void registerVisitor(){
+
+    public static void registerVisitor() {
         System.out.println("Register Visitor");
         saveToDatabase("INSERT INTO members (type) VALUES ('VISITOR')");
         sendWelcomeEmail("visitor@gmail.com");
     }
 
-    public static void setBorrowLimitTeacher(){
+    public static void setBorrowLimitTeacher() {
         System.out.println("Set Borrow Limit for Teacher");
     }
 
-    public static void setBorrowLimitStudent(){
+    public static void setBorrowLimitStudent() {
         System.out.println("Set Borrow Limit for Student");
     }
 
-    public static void setBorrowLimitVisitor(){
+    public static void setBorrowLimitVisitor() {
         System.out.println("Set Borrow Limit for Visitor");
     }
-    public static void canTeacherBorrow(){
+
+    public static void canTeacherBorrow() {
         System.out.println("Check Borrow Status of Teacher");
     }
-    public static void canStudentBorrow(){
+
+    public static void canStudentBorrow() {
         System.out.println("Check Borrow Status of Student");
     }
+
     // visitor can browse can not borrow
-    public static void canVisitorBorrow(){
+    public static void canVisitorBorrow() {
         System.out.println("Visitor can not borrow!!");
     }
 
-    public static int getBorrowLimit(String type){
+    public static int getBorrowLimit(String type) {
         if (type.equals("TEACHER")) {
             return 5;
         } else if (type.equals("STUDENT")) {
@@ -153,7 +159,7 @@ public class Main {
         return 0;
     }
 
-    public static int getLoanDays(String type){
+    public static int getLoanDays(String type) {
         if (type.equals("TEACHER")) {
             return 30;
         } else if (type.equals("STUDENT")) {
@@ -164,7 +170,7 @@ public class Main {
 
     // LOANS
 
-    public static void borrowBook(String memberType, String title){
+    public static void borrowBook(String memberType, String title) {
         if (memberType.equals("VISITOR")) {
             System.out.println("Visitor can not borrow " + title);
             return;
@@ -179,7 +185,7 @@ public class Main {
         sendEmail("member@uwu.ac.lk", "You borrowed " + title);
     }
 
-    public static void returnBook(String memberType, String title, int daysLate){
+    public static void returnBook(String memberType, String title, int daysLate) {
         totalLoans--;
         System.out.println(memberType + " returned " + title);
         double fine = calculateFine(memberType, daysLate);
@@ -191,7 +197,7 @@ public class Main {
         saveToDatabase("UPDATE loans SET returned = 1 ...");
     }
 
-    public static double calculateFine(String memberType, int daysLate){
+    public static double calculateFine(String memberType, int daysLate) {
         if (daysLate <= 0) {
             return 0;
         }
@@ -200,12 +206,12 @@ public class Main {
         } else if (memberType.equals("STUDENT")) {
             return daysLate * 10;
         } else if (memberType.equals("VISITOR")) {
-            return daysLate * 20;   // visitors can't borrow anyway??
+            return daysLate * 20; // visitors can't borrow anyway??
         }
         return 0;
     }
 
-    public static void extendLoan(String memberType, String title){
+    public static void extendLoan(String memberType, String title) {
         if (memberType.equals("TEACHER")) {
             System.out.println("Loan extended by 14 days for " + title);
         } else if (memberType.equals("STUDENT")) {
@@ -215,31 +221,31 @@ public class Main {
         }
     }
 
-    public static void isOverdue(){
+    public static void isOverdue() {
         System.out.println("Checking Overdue!");
     }
 
-    public static void showAllLoans(){
+    public static void showAllLoans() {
         System.out.println("Total Loans: " + totalLoans);
     }
 
     // NOTIFICATIONS
 
-    public static void sendEmail(String to, String message){
+    public static void sendEmail(String to, String message) {
         System.out.println("Connecting to " + smtpServer + "...");
         System.out.println("EMAIL to " + to + ": " + message);
     }
 
-    public static void sendSMS(String phone, String message){
+    public static void sendSMS(String phone, String message) {
         System.out.println("Connecting to Dialog SMS Gateway...");
         System.out.println("SMS to " + phone + ": " + message);
     }
 
-    public static void sendWelcomeEmail(String to){
+    public static void sendWelcomeEmail(String to) {
         sendEmail(to, "Welcome to UWU Library!");
     }
 
-    public static void sendOverdueNotice(String memberType, String email, String phone){
+    public static void sendOverdueNotice(String memberType, String email, String phone) {
         if (memberType.equals("TEACHER")) {
             sendEmail(email, "Dear Sir/Madam, your book is overdue");
         } else if (memberType.equals("STUDENT")) {
@@ -250,19 +256,19 @@ public class Main {
 
     // DATABASE + REPORTS
 
-    public static void connectToDatabase(){
+    public static void connectToDatabase() {
         System.out.println("Connecting to " + dbUrl + " as " + dbUser + " / " + dbPassword);
     }
 
-    public static void saveToDatabase(String sql){
+    public static void saveToDatabase(String sql) {
         System.out.println("[MySQL] " + sql);
     }
 
-    public static void backupDatabase(){
+    public static void backupDatabase() {
         System.out.println("Backing up " + dbUrl + " ...");
     }
 
-    public static void printReport(){
+    public static void printReport() {
         System.out.println("===== REPORT =====");
         System.out.println("Books: " + totalBooks);
         System.out.println("Loans: " + totalLoans);
@@ -275,11 +281,11 @@ public class Main {
 class Member {
     String name;
 
-    Member(String name){
+    Member(String name) {
         this.name = name;
     }
 
-    void borrow(String title){
+    void borrow(String title) {
         System.out.println(name + " borrowed " + title);
         Main.saveToDatabase("INSERT INTO loans ...");
     }
@@ -287,38 +293,74 @@ class Member {
 
 class Visitor extends Member {
 
-    Visitor(String name){
+    Visitor(String name) {
         super(name);
     }
 
     @Override
-    void borrow(String title){
+    void borrow(String title) {
         throw new UnsupportedOperationException("Visitors can not borrow books!");
     }
 }
 
 interface LibraryOperations {
     void addBook();
+
     void removeBook();
+
     void searchBook(String title);
+
     void borrowBook(String title);
+
     void returnBook(String title);
+
     void calculateFine();
+
     void sendNotification();
+
     void printReport();
+
     void backupDatabase();
+
     void deleteAllBooks();
 }
 
 class Kiosk implements LibraryOperations {
-    public void addBook(){ throw new UnsupportedOperationException("Kiosk can not add books"); }
-    public void removeBook(){ throw new UnsupportedOperationException("Kiosk can not remove books"); }
-    public void searchBook(String title){ System.out.println("Kiosk searching " + title); }
-    public void borrowBook(String title){ System.out.println("Kiosk borrow " + title); }
-    public void returnBook(String title){ System.out.println("Kiosk return " + title); }
-    public void calculateFine(){ }
-    public void sendNotification(){ }
-    public void printReport(){ throw new UnsupportedOperationException("Kiosk can not print reports"); }
-    public void backupDatabase(){ throw new UnsupportedOperationException("Kiosk can not backup"); }
-    public void deleteAllBooks(){ throw new UnsupportedOperationException("Kiosk can not delete books"); }
+    public void addBook() {
+        throw new UnsupportedOperationException("Kiosk can not add books");
+    }
+
+    public void removeBook() {
+        throw new UnsupportedOperationException("Kiosk can not remove books");
+    }
+
+    public void searchBook(String title) {
+        System.out.println("Kiosk searching " + title);
+    }
+
+    public void borrowBook(String title) {
+        System.out.println("Kiosk borrow " + title);
+    }
+
+    public void returnBook(String title) {
+        System.out.println("Kiosk return " + title);
+    }
+
+    public void calculateFine() {
+    }
+
+    public void sendNotification() {
+    }
+
+    public void printReport() {
+        throw new UnsupportedOperationException("Kiosk can not print reports");
+    }
+
+    public void backupDatabase() {
+        throw new UnsupportedOperationException("Kiosk can not backup");
+    }
+
+    public void deleteAllBooks() {
+        throw new UnsupportedOperationException("Kiosk can not delete books");
+    }
 }
