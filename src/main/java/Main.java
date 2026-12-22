@@ -4,11 +4,13 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("LIBRARY SYSTEM");
 
-        Database database = new Database();
-        BookService bookService = new BookService();
-        MemberService memberService = new MemberService();
-        LoanService loanService = new LoanService();
-        NotificationService notifier = new NotificationService();
+        // DIP: Main is the only place that chooses the real (low-level) classes
+        Repository database = new MySqlRepository();
+        NotificationService notifier = new NotificationService(new EmailSender(), new SmsSender());
+
+        BookService bookService = new BookService(database);
+        MemberService memberService = new MemberService(database, notifier);
+        LoanService loanService = new LoanService(database, notifier);
         ReportService reportService = new ReportService();
 
         database.connect();

@@ -1,15 +1,20 @@
-// SRP: only sends messages
+// SRP: only decides which messages to send
+// DIP: the senders are passed in through the constructor
 public class NotificationService {
-    private String smtpServer = "smtp.gmail.com";
+    private MessageSender emailSender;
+    private MessageSender smsSender;
+
+    public NotificationService(MessageSender emailSender, MessageSender smsSender) {
+        this.emailSender = emailSender;
+        this.smsSender = smsSender;
+    }
 
     public void sendEmail(String to, String message) {
-        System.out.println("Connecting to " + smtpServer + "...");
-        System.out.println("EMAIL to " + to + ": " + message);
+        emailSender.send(to, message);
     }
 
     public void sendSMS(String phone, String message) {
-        System.out.println("Connecting to Dialog SMS Gateway...");
-        System.out.println("SMS to " + phone + ": " + message);
+        smsSender.send(phone, message);
     }
 
     public void sendWelcomeEmail(String to) {

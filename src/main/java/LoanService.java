@@ -5,8 +5,14 @@ import java.util.List;
 public class LoanService {
     private List<Loan> loans = new ArrayList<>();
     private double totalFines = 0;
-    private Database database = new Database();                         // DIP problem kept
-    private NotificationService notifier = new NotificationService();  // DIP problem kept
+    private Repository database;
+    private NotificationService notifier;
+
+    // DIP: dependencies are passed in through the constructor
+    public LoanService(Repository database, NotificationService notifier) {
+        this.database = database;
+        this.notifier = notifier;
+    }
 
     // OCP: rules come from the member's policy, so no if/else on type here
     public double calculateFine(Member member, int daysLate) {
