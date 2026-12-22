@@ -55,13 +55,14 @@ public class Main {
         }
         teacher.borrow("Clean Code");
 
-        // problem left for the next member
-        LibraryOperations kiosk = new Kiosk();     // ISP problem (Theekshana)
-        kiosk.searchBook("Java");
-        try {
-            kiosk.deleteAllBooks();
-        } catch (Exception e) {
-            System.out.println("ERROR: " + e.getMessage());
-        }
+        // ISP: each client only depends on the methods it uses
+        BookSearch kioskSearch = new Kiosk();
+        kioskSearch.searchBook("Java");
+        BookLending kioskLending = new Kiosk();
+        kioskLending.borrowBook("Java");
+
+        AdminOperations desk = new LibrarianDesk();
+        desk.printReport();
+        desk.backupDatabase();
     }
 }
