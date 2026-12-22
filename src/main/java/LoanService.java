@@ -20,7 +20,8 @@ public class LoanService {
         return countActiveLoans(member) < member.getPolicy().getBorrowLimit();
     }
 
-    public void borrowBook(Member member, Book book) {
+    // LSP: only a BorrowingMember can be passed here, so a Visitor can not even reach this method
+    public void borrowBook(BorrowingMember member, Book book) {
         MemberPolicy policy = member.getPolicy();
         if (policy.getBorrowLimit() == 0) {
             System.out.println(policy.getTypeName() + " can not borrow " + book.getTitle());

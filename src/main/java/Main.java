@@ -24,8 +24,8 @@ public class Main {
         bookService.searchBook("Clean Code", "Robert Martin");
 
         // members
-        Member teacher = new Member("Kamal", new TeacherPolicy(), "teacher@uwu.ac.lk", "0711111111");
-        Member student = new Member("Nimal", new StudentPolicy(), "nimal@std.uwu.ac.lk", "0771234567");
+        BorrowingMember teacher = new BorrowingMember("Kamal", new TeacherPolicy(), "teacher@uwu.ac.lk", "0711111111");
+        BorrowingMember student = new BorrowingMember("Nimal", new StudentPolicy(), "nimal@std.uwu.ac.lk", "0771234567");
         Member visitor = new Visitor("Saman", "visitor@gmail.com");
         memberService.registerMember(teacher);
         memberService.registerMember(student);
@@ -35,7 +35,7 @@ public class Main {
         // loans
         loanService.borrowBook(student, cleanCode);
         loanService.borrowBook(teacher, patterns);
-        loanService.borrowBook(visitor, refactoring);
+        visitor.browse(refactoring.getTitle());   // visitors browse, they do not borrow
         loanService.extendLoan(student, cleanCode);
         loanService.returnBook(student, cleanCode, 5);
         loanService.returnBook(teacher, patterns, 2);
@@ -48,15 +48,15 @@ public class Main {
         reportService.printReport(bookService, loanService);
         database.backup();
 
-        // problems left for the next members
-        teacher.borrow("Clean Code");
-        try {
-            visitor.borrow("Clean Code");          // LSP problem
-        } catch (Exception e) {
-            System.out.println("ERROR: " + e.getMessage());
+        // LSP: every kind of Member works the same way, no errors
+        Member[] everyone = { teacher, student, visitor };
+        for (Member m : everyone) {
+            m.browse("Clean Code");
         }
+        teacher.borrow("Clean Code");
 
-        LibraryOperations kiosk = new Kiosk();     // ISP problem
+        // problem left for the next member
+        LibraryOperations kiosk = new Kiosk();     // ISP problem (Theekshana)
         kiosk.searchBook("Java");
         try {
             kiosk.deleteAllBooks();

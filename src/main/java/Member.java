@@ -1,4 +1,5 @@
-// Member keeps its rules in a MemberPolicy object instead of a type string
+// LSP: base Member only has what EVERY member can do (browse).
+// Borrowing is moved to BorrowingMember, so no subclass has to throw an error.
 public class Member {
     protected String name;
     protected MemberPolicy policy;
@@ -17,7 +18,7 @@ public class Member {
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
 
-    public void borrow(String title) {
-        System.out.println(name + " borrowed " + title);
+    public void browse(String title) {
+        System.out.println(name + " is browsing " + title);
     }
 }
