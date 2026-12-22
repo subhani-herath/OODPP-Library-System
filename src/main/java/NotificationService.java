@@ -16,12 +16,13 @@ public class NotificationService {
         sendEmail(to, "Welcome to UWU Library!");
     }
 
-    // still if/else on member type (Udani's OCP part)
+    // OCP: no if/else on member type, the policy gives the message
     public void sendOverdueNotice(Member member) {
-        if (member.getType().equals("TEACHER")) {
-            sendEmail(member.getEmail(), "Dear Sir/Madam, your book is overdue");
-        } else if (member.getType().equals("STUDENT")) {
-            sendEmail(member.getEmail(), "Your book is overdue! Return it now!");
+        MemberPolicy policy = member.getPolicy();
+        if (policy.getOverdueMessage() != null) {
+            sendEmail(member.getEmail(), policy.getOverdueMessage());
+        }
+        if (policy.sendsOverdueSms()) {
             sendSMS(member.getPhone(), "Your book is overdue!");
         }
     }

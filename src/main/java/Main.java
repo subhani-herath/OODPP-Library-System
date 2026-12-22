@@ -24,8 +24,8 @@ public class Main {
         bookService.searchBook("Clean Code", "Robert Martin");
 
         // members
-        Member teacher = new Member("Kamal", "TEACHER", "teacher@uwu.ac.lk", "0711111111");
-        Member student = new Member("Nimal", "STUDENT", "nimal@std.uwu.ac.lk", "0771234567");
+        Member teacher = new Member("Kamal", new TeacherPolicy(), "teacher@uwu.ac.lk", "0711111111");
+        Member student = new Member("Nimal", new StudentPolicy(), "nimal@std.uwu.ac.lk", "0771234567");
         Member visitor = new Visitor("Saman", "visitor@gmail.com");
         memberService.registerMember(teacher);
         memberService.registerMember(student);

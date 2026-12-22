@@ -10,4 +10,3 @@ public class Kiosk implements LibraryOperations {
     public void backupDatabase() { throw new UnsupportedOperationException("Kiosk can not backup"); }
     public void deleteAllBooks() { throw new UnsupportedOperationException("Kiosk can not delete books"); }
 }
-

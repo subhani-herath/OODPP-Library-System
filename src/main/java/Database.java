@@ -17,4 +17,3 @@ public class Database {
         System.out.println("Backing up " + dbUrl + " ...");
     }
 }
-

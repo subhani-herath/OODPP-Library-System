@@ -11,4 +11,3 @@ public interface LibraryOperations {
     void backupDatabase();
     void deleteAllBooks();
 }
-
