@@ -9,8 +9,8 @@ public class MemberService {
 
     public void registerMember(Member member) {
         members.add(member);
-        System.out.println("Register " + member.getType() + ": " + member.getName());
-        database.save("INSERT INTO members (type) VALUES ('" + member.getType() + "')");
+        System.out.println("Register " + member.getPolicy().getTypeName() + ": " + member.getName());
+        database.save("INSERT INTO members (type) VALUES ('" + member.getPolicy().getTypeName() + "')");
         notifier.sendWelcomeEmail(member.getEmail());
     }
 

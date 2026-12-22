@@ -1,4 +1,3 @@
-
 // SRP: Book only holds book data
 public class Book {
     private String title;

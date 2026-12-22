@@ -2,62 +2,38 @@ import java.util.ArrayList;
 import java.util.List;
 
 // SRP: only handles borrowing, returning and fines
-// still has if/else on member type (Udani's OCP part)
 public class LoanService {
     private List<Loan> loans = new ArrayList<>();
     private double totalFines = 0;
     private Database database = new Database();                         // DIP problem kept
     private NotificationService notifier = new NotificationService();  // DIP problem kept
 
-    public int getBorrowLimit(String type) {
-        if (type.equals("TEACHER")) {
-            return 5;
-        } else if (type.equals("STUDENT")) {
-            return 3;
-        }
-        return 0;
-    }
-
-    public int getLoanDays(String type) {
-        if (type.equals("TEACHER")) {
-            return 30;
-        } else if (type.equals("STUDENT")) {
-            return 14;
-        }
-        return 0;
-    }
-
-    public double calculateFine(String type, int daysLate) {
+    // OCP: rules come from the member's policy, so no if/else on type here
+    public double calculateFine(Member member, int daysLate) {
         if (daysLate <= 0) {
             return 0;
         }
-        if (type.equals("TEACHER")) {
-            return daysLate * 5;
-        } else if (type.equals("STUDENT")) {
-            return daysLate * 10;
-        } else if (type.equals("VISITOR")) {
-            return daysLate * 20;
-        }
-        return 0;
+        return daysLate * member.getPolicy().getFinePerDay();
     }
 
     public boolean canBorrow(Member member) {
-        return countActiveLoans(member) < getBorrowLimit(member.getType());
+        return countActiveLoans(member) < member.getPolicy().getBorrowLimit();
     }
 
     public void borrowBook(Member member, Book book) {
-        if (member.getType().equals("VISITOR")) {
-            System.out.println("Visitor can not borrow " + book.getTitle());
+        MemberPolicy policy = member.getPolicy();
+        if (policy.getBorrowLimit() == 0) {
+            System.out.println(policy.getTypeName() + " can not borrow " + book.getTitle());
             return;
         }
         if (!canBorrow(member)) {
             System.out.println("Borrow limit reached!");
             return;
         }
-        int days = getLoanDays(member.getType());
+        int days = policy.getLoanDays();
         loans.add(new Loan(member, book, days));
         book.setAvailable(false);
-        System.out.println(member.getType() + " borrowed " + book.getTitle() + " for " + days + " days");
+        System.out.println(policy.getTypeName() + " borrowed " + book.getTitle() + " for " + days + " days");
         database.save("INSERT INTO loans ...");
         notifier.sendEmail(member.getEmail(), "You borrowed " + book.getTitle());
     }
@@ -70,8 +46,8 @@ public class LoanService {
         }
         loan.setReturned(true);
         book.setAvailable(true);
-        System.out.println(member.getType() + " returned " + book.getTitle());
-        double fine = calculateFine(member.getType(), daysLate);
+        System.out.println(member.getPolicy().getTypeName() + " returned " + book.getTitle());
+        double fine = calculateFine(member, daysLate);
         if (fine > 0) {
             totalFines = totalFines + fine;
             System.out.println("Fine: Rs. " + fine);
@@ -81,10 +57,9 @@ public class LoanService {
     }
 
     public void extendLoan(Member member, Book book) {
-        if (member.getType().equals("TEACHER")) {
-            System.out.println("Loan extended by 14 days for " + book.getTitle());
-        } else if (member.getType().equals("STUDENT")) {
-            System.out.println("Loan extended by 7 days for " + book.getTitle());
+        int extra = member.getPolicy().getExtensionDays();
+        if (extra > 0) {
+            System.out.println("Loan extended by " + extra + " days for " + book.getTitle());
         } else {
             System.out.println("Can not extend!");
         }

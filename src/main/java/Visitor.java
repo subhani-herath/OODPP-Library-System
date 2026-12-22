@@ -2,7 +2,7 @@
 public class Visitor extends Member {
 
     public Visitor(String name, String email) {
-        super(name, "VISITOR", email, "");
+        super(name, new VisitorPolicy(), email, "");
     }
 
     @Override
