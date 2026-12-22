@@ -4,7 +4,12 @@ import java.util.List;
 // SRP: only manages books
 public class BookService {
     private List<Book> books = new ArrayList<>();
-    private Database database = new Database();   // DIP problem kept for Subhani
+    private Repository database;
+
+    // DIP: the repository is passed in, BookService does not know it is MySQL
+    public BookService(Repository database) {
+        this.database = database;
+    }
 
     public void addBook(Book book) {
         books.add(book);
